@@ -1,4 +1,20 @@
 # sktstreamer
+EDIT: "ffserver-dumb.js" — Low-Latency FFmpeg Streaming Server
+
+A minimal Node.js WebSocket server built for real-time, low-latency game streaming. It forwards FFmpeg output chunks to the connected client immediately, without application-level send queues, backpressure smoothing or artificial drain delays.
+
+- Immediate delivery: Sends chunks as soon as FFmpeg produces them.
+- No server-side queue: Avoids additional latency from queue management.
+- Buffer mode: Prioritizes continuous delivery, even if the WebSocket buffer grows.
+- Drop mode: Skips chunks when buffering exceeds a configurable threshold, trading stream integrity for bounded buffering.
+- Compatible client: Retains the existing HTTP control endpoints and single-client WebSocket behavior.
+
+Designed to minimize server-added latency and keep the stream moving as quickly as the network allows.
+
+Installation and setup: See "complete-pc-game-streaming-project.md".
+
+npm install ws
+node ffserver-dumb.js --port=7600
 
 ## why use sktstreamer vs moonlight etc ?
 `sktstreamer` is for mainly getting a smooth video especially for open world games, where players prefer to enjoy the view and scenery, while the live preview shows where you are like driving a car in open world games. essentially the main target is for use over **mobile networks** 4g, 5g etc . where you can still get good video. 
